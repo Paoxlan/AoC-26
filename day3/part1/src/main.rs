@@ -63,8 +63,6 @@ fn main() {
     // let mut distance = 0;
     for y in 0..map.len() {
         for x in 0..map[y].len() {
-            // println!("{}", map.)
-            println!("{x}, {y}");
             squares += process_spot(&map, y, x);
         }
     }
