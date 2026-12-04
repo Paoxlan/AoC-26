@@ -3,16 +3,16 @@ use std::io::{BufRead, BufReader};
 
 const UNDETERMINED: u8 = b'?';
 
-fn get_required_instructions(barcode: &String) -> usize {
+fn get_required_instructions(barcode: &str) -> usize {
+    let bytes = barcode.as_bytes();
     'chunk: for instructions in 1..barcode.len() {
-        let mut pattern: Vec<u8> = Vec::with_capacity(instructions);
-        pattern.resize(instructions, UNDETERMINED);
+        let mut pattern = vec![UNDETERMINED; bytes.len()];
 
-        for chunk in barcode.as_bytes().chunks(instructions) {
-            for (i, c) in chunk.iter().enumerate() {
+        for chunk in bytes.chunks(instructions) {
+            for (i, &c) in chunk.iter().enumerate() {
                 if pattern[i] == UNDETERMINED {
-                    pattern[i] = *c;
-                } else if *c != UNDETERMINED && pattern[i] != *c {
+                    pattern[i] = c;
+                } else if c != UNDETERMINED && pattern[i] != c {
                     continue 'chunk;
                 }
             }
